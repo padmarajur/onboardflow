@@ -1,3 +1,4 @@
+from app.extraction import ExtractionResult, extract_salary_certificate
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
 
@@ -44,3 +45,14 @@ def save_salary_certificate(
     db.commit()
     db.refresh(record)
     return {"id": record.id, "created_at": record.created_at.isoformat()}
+
+from pydantic import BaseModel
+
+
+class DocumentText(BaseModel):
+    text: str
+
+
+@app.post("/extract/salary-certificate")
+def extract(document: DocumentText) -> ExtractionResult:
+    return extract_salary_certificate(document.text)
