@@ -13,6 +13,7 @@ class Application(BaseModel):
 PROMPT = """Extract the customer details from this account-opening document.
 Rules:
 - Copy values exactly as written. Write date_of_birth as YYYY-MM-DD.
+- These are Indian forms, so numeric dates are in DD/MM/YYYY order (05/11/1985 means 5 November 1985).
 - If a value is missing or unclear, return null. Never guess.
 
 <document>
